@@ -74,7 +74,7 @@ This is a script that configures periodic task execution.
 ## Spinning up Nominatim instance
 1. Create RDS user
     ```
-    CREATE ROLE nominatim WITH PASSWORD 'qaIACxO6wMR3' CREATEDB CREATEROLE LOGIN;
+    CREATE ROLE nominatim WITH PASSWORD '<your db password>' CREATEDB CREATEROLE LOGIN;
     GRANT rds_superuser TO nominatim;
     ```
 2. Import and start Nominatim server (requires at least 64GB of RAM + 64GB swap, 140GB of free space, 200GB of free space on RDS)
@@ -82,11 +82,11 @@ This is a script that configures periodic task execution.
     sudo docker run -it \
     -d \
     -e PBF_URL=https://ftpmirror.your.org/pub/openstreetmap/pbf/planet-latest.osm.pbf \
-    -e NOMINATIM_DATABASE_DSN="pgsql:dbname=nominatim;host=osm-nominatim-db.cidzi6gdqymv.us-east-1.rds.amazonaws.com;user=nominatim;password=qaIACxO6wMR3" \
-    -e PGHOST=osm-nominatim-db.cidzi6gdqymv.us-east-1.rds.amazonaws.com \
+    -e NOMINATIM_DATABASE_DSN="pgsql:dbname=nominatim;host=<your db host>;user=nominatim;password=<your db password>" \
+    -e PGHOST=<your db host> \
     -e PGDATABASE=nominatim \
     -e PGUSER=nominatim \
-    -e PGPASSWORD=qaIACxO6wMR3 \
+    -e PGPASSWORD=<your db password> \
     -e FREEZE=true \
     -e IMPORT_STYLE=admin \
     -e NOMINATIM_TOKENIZER=icu \
@@ -102,11 +102,11 @@ This is a script that configures periodic task execution.
     sudo docker run -it \
     -d \
     -e PBF_URL=https://ftpmirror.your.org/pub/openstreetmap/pbf/planet-latest.osm.pbf \
-    -e NOMINATIM_DATABASE_DSN="pgsql:dbname=nominatim;host=osm-nominatim-db.cidzi6gdqymv.us-east-1.rds.amazonaws.com;user=nominatim;password=qaIACxO6wMR3" \
-    -e PGHOST=osm-nominatim-db.cidzi6gdqymv.us-east-1.rds.amazonaws.com \
+    -e NOMINATIM_DATABASE_DSN="pgsql:dbname=nominatim;host=<your db host>;user=nominatim;password=<your db password>" \
+    -e PGHOST=<your db host> \
     -e PGDATABASE=nominatim \
     -e PGUSER=nominatim \
-    -e PGPASSWORD=qaIACxO6wMR3 \
+    -e PGPASSWORD=<your db password> \
     -e FREEZE=true \
     -e IMPORT_STYLE=admin \
     -e NOMINATIM_TOKENIZER=icu \
